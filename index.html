@@ -474,6 +474,22 @@ details p{margin-top:.5rem;color:var(--mute);font-weight:500}
   .l-top::after{width:300px;height:300px;right:-130px;bottom:-130px}
 }
 
+/* ---------- sınıf sohbeti ---------- */
+.cls-grid{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:1rem;align-items:start}
+.cls-chat-panel{min-height:520px;display:flex;flex-direction:column}
+#cls-chat{flex:1;display:flex;flex-direction:column;gap:.7rem}
+.cls-head{border-bottom:1.5px solid var(--line);padding-bottom:.6rem}
+.cls-head small{display:block;color:var(--mute);font-weight:600}
+.cls-msgs{flex:1;overflow-y:auto;max-height:460px;min-height:300px;display:flex;flex-direction:column;gap:.5rem;padding:.2rem}
+.msg{max-width:78%;padding:.6rem .85rem;border-radius:16px;background:var(--g0);border:1px solid var(--line);align-self:flex-start}
+.msg.mine{align-self:flex-end;background:var(--g6);color:#fff;border-color:transparent}
+.msg b{font-size:.78rem;display:block;opacity:.8}
+.msg p{margin:0;word-break:break-word}
+.cls-send{display:flex;gap:.5rem}
+.cls-send .inp{flex:1}
+.cls-row{display:flex;align-items:center;gap:.7rem;padding:.7rem .9rem;border:1.5px solid var(--line);border-radius:var(--r-m);background:var(--card);text-align:left;width:100%;color:var(--ink)}
+.cls-row.on{border-color:var(--g6);box-shadow:0 0 0 3px var(--g1)}
+@media(max-width:900px){.cls-grid{grid-template-columns:1fr}}
 /* ---------- tema seçici ---------- */
 .theme-picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.7rem}
 .theme-pick{display:flex;align-items:center;gap:.7rem;padding:.8rem 1rem;border:1.5px solid var(--line);border-radius:var(--r-m);background:var(--card);color:var(--ink);font-weight:700;font-size:.95rem;cursor:pointer;text-align:left}
@@ -671,6 +687,18 @@ details p{margin-top:.5rem;color:var(--mute);font-weight:500}
 </div>
 
 <!-- ================= GİRİŞ ================= -->
+<div id="verify-screen" class="hidden" style="min-height:100vh;display:grid;place-items:center;padding:1.5rem;background:var(--bg)">
+  <div class="panel stack" style="max-width:460px;width:100%;text-align:center;gap:1rem">
+    <span class="ms" style="font-size:56px;color:var(--g6)">mark_email_unread</span>
+    <h2>E-postanı doğrula</h2>
+    <p id="verify-for" style="color:var(--mute);font-weight:600"></p>
+    <p style="color:var(--mute);font-weight:600">Gelen kutuna doğrulama bağlantısı gönderdik. Bağlantıya tıkladıktan sonra aşağıdaki düğmeye bas. Gelmediyse Önemsiz (Spam) klasörüne bak.</p>
+    <button class="btn btn-p btn-block" onclick="checkVerified()">Doğruladım, devam et</button>
+    <button class="btn btn-w btn-block" onclick="resendVerify()">Bağlantıyı tekrar gönder</button>
+    <button class="link-btn" onclick="signOut(auth)">Farklı hesapla giriş yap</button>
+  </div>
+</div>
+
 <div id="auth-screen" class="hidden">
   <aside class="auth-side">
     <img class="auth-logo" src="/icon.png" alt="Sınavım">
@@ -877,6 +905,38 @@ details p{margin-top:.5rem;color:var(--mute);font-weight:500}
     <section class="page" id="page-games">
       <div class="games-head"><span class="ms">sports_esports</span><div><h2>Oyunlar</h2><p>Oyna, tekrar yap, XP kazan</p></div></div>
       <div class="grid" id="games-list"></div>
+    </section>
+
+    <!-- SINIF SOHBETİ -->
+    <section class="page" id="page-classes">
+      <div class="page-head"><div><h2>Sınıf sohbeti</h2><p>Öğretmen sınıf açar, öğrenciler kodla katılır, herkes aynı sohbette yazışır.</p></div></div>
+      <div class="cls-grid">
+        <div class="panel stack">
+          <div id="cls-create-box" class="stack hidden">
+            <h3>Yeni sınıf</h3>
+            <div class="field"><label for="cls-name">Sınıf adı</label><input class="inp" id="cls-name" placeholder="Örn: 8-A Fen" maxlength="60"></div>
+            <button class="btn btn-p btn-block" onclick="createClass()"><span class="ms">add</span>Sınıf oluştur</button>
+          </div>
+          <div id="cls-join-box" class="stack hidden">
+            <h3>Sınıfa katıl</h3>
+            <div class="field"><label for="cls-code">Sınıf kodu</label><input class="inp" id="cls-code" inputmode="numeric" maxlength="6" placeholder="6 haneli kod"></div>
+            <button class="btn btn-p btn-block" onclick="joinClass()"><span class="ms">login</span>Katıl</button>
+          </div>
+          <h3 style="margin-top:.4rem">Sınıflarım</h3>
+          <div class="stack" id="cls-list"></div>
+        </div>
+        <div class="panel cls-chat-panel">
+          <div id="cls-chat-empty" class="empty"><span class="ms">forum</span><div>Sohbet etmek için bir sınıf seç</div></div>
+          <div id="cls-chat" class="hidden">
+            <div class="cls-head"><b id="cls-title"></b><small id="cls-sub"></small></div>
+            <div class="cls-msgs" id="cls-msgs"></div>
+            <div class="cls-send">
+              <input class="inp" id="cls-input" placeholder="Mesaj yaz..." maxlength="500" autocomplete="off" onkeydown="if(event.key==='Enter')sendClassMsg()">
+              <button class="btn btn-p" onclick="sendClassMsg()" aria-label="Gönder"><span class="ms">send</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- LİDERLİK -->
@@ -1115,7 +1175,7 @@ details p{margin-top:.5rem;color:var(--mute);font-weight:500}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import { initializeAppCheck, ReCaptchaV3Provider } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app-check.js";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, updateProfile as updateFbProfile, GoogleAuthProvider, signInWithPopup, sendPasswordResetEmail, verifyPasswordResetCode, confirmPasswordReset } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, updateProfile as updateFbProfile, GoogleAuthProvider, signInWithPopup, sendPasswordResetEmail, verifyPasswordResetCode, confirmPasswordReset, sendEmailVerification, reload } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc, onSnapshot, serverTimestamp, arrayUnion, arrayRemove, deleteDoc } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 /* ---------------- ayarlar ---------------- */
@@ -1130,6 +1190,7 @@ const firebaseConfig = {
 };
 const app  = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+auth.languageCode = 'tr'; // doğrulama ve sıfırlama mailleri Türkçe gitsin
 // App Check: yapay zeka isteklerini yalnızca bu siteden gelen istekler için kabul ettirir.
 // Site anahtarını Firebase Console > App Check > reCAPTCHA v3 kaydından alıp aşağıya yaz.
 const RECAPTCHA_SITE_KEY = '';
@@ -1177,6 +1238,7 @@ const NAV = [
   { id: 'pool',     label: 'İçerikler', icon: 'library_books',  top: true,  roles: ['admin', 'teacher', 'student'] },
   { id: 'games',    label: 'Oyunlar',   icon: 'sports_esports', top: true,  roles: ['admin', 'teacher', 'student'] },
   { id: 'leaderboard', label: 'Liderlik', icon: 'leaderboard', top: true,  roles: ['admin', 'teacher', 'student'] },
+  { id: 'classes', label: 'Sınıf', icon: 'forum', top: true, roles: ['admin', 'teacher', 'student'] },
   { id: 'admin',    label: 'Yönetim',   icon: 'edit_square',    top: true,  roles: ['admin', 'teacher'] },
   { id: 'settings', label: 'Profil',    icon: 'person',         top: false, roles: ['admin', 'teacher', 'student'] }
 ];
@@ -1482,7 +1544,6 @@ window.handlePasswordReset = async () => {
     return showCustomModal('E-posta gerekli', 'Önce e-posta adresini yaz, sonra "Şifremi unuttum"a tekrar bas.', 'info');
   }
   try {
-    auth.languageCode = 'tr'; // Firebase'in hazır Türkçe şablonu ve sayfası kullanılsın
     await sendPasswordResetEmail(auth, email, { url: location.origin + '/#giris' });
   } catch (e) {
     if (['auth/invalid-email', 'auth/too-many-requests', 'auth/network-request-failed'].includes(e.code)) {
@@ -1512,6 +1573,7 @@ window.handleRegister = async () => {
   try {
     const res = await createUserWithEmailAndPassword(auth, email, pass);
     await updateFbProfile(res.user, { displayName: name });
+    try { await sendEmailVerification(res.user); } catch (e) { console.warn('verify', e.code); }
     await setDoc(doc(db, 'artifacts', appId, 'users', res.user.uid, 'profile', 'stats'), {
       displayName: name, xp: 0, level: 1, streak: 1, done: [],
       lastLogin: new Date().toISOString(),
@@ -1606,8 +1668,35 @@ window.leaveReset = () => {
 };
 
 /* ---------------- oturum ---------------- */
+// E-posta ile açılmış ama doğrulanmamış hesaplar uygulamaya giremez.
+// Öğrenci kodu hesapları (@student.sinavim) ve Google hesapları bu kontrolün dışında.
+const needsVerify = (u) => !!u && !u.emailVerified
+  && (u.providerData || []).some((p) => p.providerId === 'password')
+  && !(u.email || '').endsWith('@student.sinavim');
+
+function showVerifyScreen(user) {
+  ['landing', 'auth-screen', 'app'].forEach((id) => $(id).classList.add('hidden'));
+  $('verify-for').textContent = user.email || '';
+  $('verify-screen').classList.remove('hidden');
+}
+
+window.resendVerify = async () => {
+  if (!currentUser) return;
+  try { await sendEmailVerification(currentUser); showCustomModal('Gönderildi', 'Doğrulama bağlantısı yeniden gönderildi. Birkaç dakika bekleyip Önemsiz klasörüne de bak.', 'success'); }
+  catch (e) { showCustomModal('Gönderilemedi', 'Çok sık denedin. Birkaç dakika sonra tekrar dene.', 'error'); }
+};
+
+window.checkVerified = async () => {
+  if (!currentUser) return;
+  try { await reload(currentUser); } catch (e) {}
+  if (currentUser.emailVerified) window.location.reload();
+  else showCustomModal('Henüz doğrulanmamış', 'Bağlantıya tıkladığından emin ol. Bazen birkaç dakika gecikir, sonra tekrar dene.', 'info');
+};
+
 onAuthStateChanged(auth, async (user) => {
   if (resetCode) { showResetPanel(); return; }
+  if (user && needsVerify(user)) { currentUser = user; showVerifyScreen(user); return; }
+  $('verify-screen').classList.add('hidden');
   if (!user) {
     Object.values(unsubs).forEach((u) => u && u());
     Object.keys(unsubs).forEach((k) => delete unsubs[k]);
@@ -1658,6 +1747,7 @@ async function syncProfile() {
   else if (listed) setTimeout(() => toast('Yönetici olmak için e-postanı doğrulamalı veya Google ile girmelisin'), 1500);
   userData.done = userData.done || [];
   userData.fav = userData.fav || [];
+  userData.classes = userData.classes || [];
 }
 
 async function checkDailyStreak() {
@@ -1683,6 +1773,7 @@ function initApp() {
   $('admin-studio').style.gridTemplateColumns = userData.role === 'admin' ? '' : 'minmax(0,760px)';
   startContents();
   startLeaderboard();
+  startClasses();
   syncLeaderboard();
   $('tab-admins').classList.toggle('hidden', userData.role !== 'admin');
   if (userData.role === 'admin') { startLogs(); startAdmins(); }
@@ -1857,6 +1948,109 @@ async function addXP(amount, extra = {}) {
     showCustomModal('Seviye atladın!', `${level}. seviyeye ulaştın.`, 'success');
   }
 }
+
+/* ---------------- sınıf sohbeti ---------------- */
+let classRows = [];
+let activeClass = null;
+const classesCol = () => collection(db, 'artifacts', appId, 'public', 'data', 'classes');
+const classDoc = (code) => doc(db, 'artifacts', appId, 'public', 'data', 'classes', code);
+const isStaffRole = () => ['admin', 'teacher'].includes(userData?.role);
+const canPost = (c) => userData.role === 'admin' || c.teacherUid === currentUser.uid || (userData.classes || []).includes(c.code);
+
+function startClasses() {
+  $('cls-create-box').classList.toggle('hidden', !isStaffRole());
+  $('cls-join-box').classList.toggle('hidden', isStaffRole());
+  if (unsubs.classes) unsubs.classes();
+  unsubs.classes = onSnapshot(classesCol(), (snap) => {
+    classRows = snap.docs.map((d) => ({ code: d.id, ...d.data() })).sort((a, b) => (a.name || '').localeCompare(b.name || '', 'tr'));
+    renderClassList();
+    if (activeClass) renderClassHeader();
+  });
+}
+
+function myClassRows() {
+  if (userData.role === 'admin') return classRows;
+  if (userData.role === 'teacher') return classRows.filter((c) => c.teacherUid === currentUser.uid);
+  return classRows.filter((c) => (userData.classes || []).includes(c.code));
+}
+
+function renderClassList() {
+  const list = myClassRows();
+  $('cls-list').innerHTML = list.length ? list.map((c) => `<button class="cls-row ${activeClass === c.code ? 'on' : ''}" onclick="openClass('${esc(c.code)}')">
+      <span class="ms">forum</span>
+      <div class="grow"><b>${esc(c.name)}</b><small style="display:block;color:var(--mute);font-weight:600">${esc(c.teacherName || '')}${isStaffRole() ? ' · Kod: ' + esc(c.code) : ''}</small></div>
+    </button>`).join('')
+    : `<div class="empty"><span class="ms">school</span><div>${isStaffRole() ? 'Henüz sınıf açmadın' : 'Henüz bir sınıfa katılmadın'}</div></div>`;
+}
+
+function renderClassHeader() {
+  const c = classRows.find((x) => x.code === activeClass);
+  if (!c) return;
+  $('cls-title').textContent = c.name;
+  $('cls-sub').textContent = `${c.teacherName || ''}${isStaffRole() ? ' · Sınıf kodu: ' + c.code : ''}`;
+}
+
+window.createClass = async () => {
+  if (!isStaffRole()) return;
+  const name = $('cls-name').value.trim();
+  if (!name) return showCustomModal('Ad gerekli', 'Sınıfa bir ad ver.', 'error');
+  const code = String(Math.floor(100000 + Math.random() * 900000));
+  try {
+    await setDoc(classDoc(code), { name, teacherUid: currentUser.uid, teacherName: userData.displayName, createdAt: serverTimestamp() });
+    $('cls-name').value = '';
+    logActivity(`Sınıf açtı: ${name}`);
+    showCustomModal('Sınıf hazır', `${name} için sınıf kodu:\n${code}\nÖğrencilerine bu kodu ver, kendileri katılsın.`, 'success');
+    openClass(code);
+  } catch (e) { showCustomModal('Açılamadı', 'Sınıf oluşturulamadı, tekrar dene.', 'error'); }
+};
+
+window.joinClass = async () => {
+  const code = $('cls-code').value.trim();
+  if (!/^\d{6}$/.test(code)) return showCustomModal('Kod hatalı', 'Sınıf kodu 6 rakamdan oluşur.', 'error');
+  try {
+    const snap = await getDoc(classDoc(code));
+    if (!snap.exists()) return showCustomModal('Sınıf bulunamadı', 'Bu koda ait bir sınıf yok. Öğretmeninden kodu tekrar iste.', 'error');
+    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'classes', code, 'members', currentUser.uid), { name: userData.displayName, joinedAt: serverTimestamp() });
+    await updateDoc(statsRef(), { classes: arrayUnion(code) });
+    userData.classes = [...new Set([...(userData.classes || []), code])];
+    $('cls-code').value = '';
+    renderClassList();
+    toast(`${snap.data().name} sınıfına katıldın`);
+    openClass(code);
+  } catch (e) { showCustomModal('Katılınamadı', 'Sınıfa katılınamadı, tekrar dene.', 'error'); }
+};
+
+window.openClass = (code) => {
+  activeClass = code;
+  renderClassList();
+  $('cls-chat-empty').classList.add('hidden');
+  $('cls-chat').classList.remove('hidden');
+  renderClassHeader();
+  if (unsubs.msgs) unsubs.msgs();
+  unsubs.msgs = onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'classes', code, 'messages'), (snap) => {
+    const t = (m) => m.timestamp?.seconds || 0;
+    const rows = snap.docs.map((d) => d.data()).sort((a, b) => t(a) - t(b)).slice(-100);
+    $('cls-msgs').innerHTML = rows.length
+      ? rows.map((m) => `<div class="msg ${m.uid === currentUser.uid ? 'mine' : ''}"><b>${esc(m.name || '')}${m.role === 'teacher' ? ' · Öğretmen' : ''}</b><p>${esc(m.text || '')}</p></div>`).join('')
+      : '<div class="empty" style="margin:auto"><div>Henüz mesaj yok, ilk mesajı sen yaz</div></div>';
+    $('cls-msgs').scrollTop = $('cls-msgs').scrollHeight;
+  }, () => toast('Sohbet açılamadı'));
+};
+
+window.sendClassMsg = async () => {
+  const input = $('cls-input');
+  const text = input.value.trim();
+  const c = classRows.find((x) => x.code === activeClass);
+  if (!text || !c) return;
+  if (!canPost(c)) return showCustomModal('Yazamazsın', 'Bu sınıfın üyesi değilsin.', 'error');
+  input.value = '';
+  try {
+    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'classes', c.code, 'messages'), {
+      uid: currentUser.uid, name: userData.displayName, role: c.teacherUid === currentUser.uid ? 'teacher' : userData.role,
+      text: text.slice(0, 500), timestamp: serverTimestamp()
+    });
+  } catch (e) { input.value = text; toast('Mesaj gönderilemedi'); }
+};
 
 /* ---------------- liderlik tablosu ---------------- */
 let lbRows = [];
