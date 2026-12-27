@@ -637,6 +637,26 @@ details p{padding:0 0 1.1rem calc(20px + .8rem);color:var(--mute);max-width:68ch
 .chat-send{display:flex;gap:.5rem;padding:.8rem 1.2rem;border-top:1.5px solid var(--line)}
 .chat-send .btn{width:48px;padding:0;flex-shrink:0}
 @media (max-width:960px){.chat-box{height:max(360px,calc(100dvh - 330px))}.chat-list,.chat-send{padding-left:.9rem;padding-right:.9rem}}
+/* ---------- ödevler ve öğretmen onayı ---------- */
+.cls-pane{flex:1;display:flex;flex-direction:column;gap:.9rem}
+.cls-pane.hidden{display:none}
+.hw-form{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;padding-bottom:1.1rem;border-bottom:1.5px solid var(--line)}
+.hw-form.hidden{display:none}
+.hw-form .field{min-width:0}
+.hw-form .inp{min-width:0;width:100%}
+.hw-wide{grid-column:1/-1}
+.hw{display:flex;align-items:center;gap:.9rem;padding:.8rem 0;border-bottom:1.5px solid var(--line)}
+.hw:last-child{border:0}
+.hw .grow{min-width:0;overflow-wrap:anywhere}
+.hw b{display:block;line-height:1.3}
+.hw small,.student small{display:block;color:var(--mute);font-size:1rem}
+.hw summary{min-height:32px;display:inline-flex;align-items:center;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.hw-tick{width:44px;height:44px;flex-shrink:0;display:grid;place-items:center;border-radius:50%}
+.hw-tick::before{content:"";width:28px;height:28px;border-radius:50%;border:1.5px solid var(--form);background-color:var(--paper);transition:background-color .12s}
+.hw-tick:hover::before{background-color:var(--tint2)}
+.hw-tick[aria-pressed=true]::before{background:var(--pencil);border-color:var(--mark)}
+#home-hw .hw-list{border:1.5px solid var(--form);border-radius:8px;padding:.2rem 1.2rem;background:var(--paper)}
+@media (max-width:560px){.hw-form{grid-template-columns:1fr}.hw{gap:.5rem}}
 </style>
 </head>
 <body>
@@ -898,6 +918,7 @@ details p{padding:0 0 1.1rem calc(20px + .8rem);color:var(--mute);max-width:68ch
       </div>
 
       <div id="home-notices"></div>
+      <div id="home-hw"></div>
       <div id="home-continue"></div>
 
       <div class="snowbox">
@@ -932,7 +953,7 @@ details p{padding:0 0 1.1rem calc(20px + .8rem);color:var(--mute);max-width:68ch
 
     <!-- SINIF SOHBETİ -->
     <section class="page" id="page-classes">
-      <div class="page-head"><div><h2>Sınıf sohbeti</h2><p>Öğretmen sınıf açar, öğrenciler kodla katılır, herkes aynı sohbette yazışır.</p></div></div>
+      <div class="page-head"><div><h2>Sınıf</h2><p>Öğretmen sınıf açar ve ödev verir, öğrenciler kodla katılır, herkes aynı sohbette yazışır.</p></div></div>
       <div class="cls-grid">
         <div class="panel stack">
           <div id="cls-create-box" class="stack hidden">
@@ -949,13 +970,25 @@ details p{padding:0 0 1.1rem calc(20px + .8rem);color:var(--mute);max-width:68ch
           <div class="stack" id="cls-list"></div>
         </div>
         <div class="panel cls-chat-panel">
-          <div id="cls-chat-empty" class="empty"><span class="ms">forum</span><div>Sohbet etmek için bir sınıf seç</div></div>
+          <div id="cls-chat-empty" class="empty"><span class="ms">forum</span><div>Sohbeti ve ödevleri görmek için bir sınıf seç</div></div>
           <div id="cls-chat" class="hidden">
             <div class="cls-head"><b id="cls-title"></b><small id="cls-sub"></small></div>
+            <div class="seg" role="group" aria-label="Sınıf bölümü"><button id="cls-tab-chat" class="on" aria-pressed="true" onclick="setClsTab('chat')">Sohbet</button><button id="cls-tab-hw" aria-pressed="false" onclick="setClsTab('hw')">Ödevler</button></div>
+            <div id="cls-pane-hw" class="stack hidden">
+              <div id="hw-form" class="hw-form hidden">
+                <div class="field hw-wide"><label for="hw-title">Ödev</label><input class="inp" id="hw-title" maxlength="120" placeholder="Örn: 20 soru çöz, yanlışlarını yaz"></div>
+                <div class="field"><label for="hw-content">İçerik (isteğe bağlı)</label><select class="inp" id="hw-content"></select></div>
+                <div class="field"><label for="hw-due">Son gün</label><input class="inp" id="hw-due" type="date"></div>
+                <button class="btn btn-p hw-wide" onclick="addHomework()">Ödev ver</button>
+              </div>
+              <div class="hw-list" id="hw-list"></div>
+            </div>
+            <div id="cls-pane-chat" class="cls-pane">
             <div class="cls-msgs" id="cls-msgs"></div>
             <div class="cls-send">
               <input class="inp" id="cls-input" placeholder="Mesaj yaz..." maxlength="500" autocomplete="off" onkeydown="if(event.key==='Enter')sendClassMsg()">
               <button class="btn btn-p" onclick="sendClassMsg()" aria-label="Gönder"><span class="ms">send</span></button>
+            </div>
             </div>
           </div>
         </div>
@@ -988,6 +1021,7 @@ details p{padding:0 0 1.1rem calc(20px + .8rem);color:var(--mute);max-width:68ch
         <div class="seg" style="min-width:340px">
           <button id="tab-studio" class="on" onclick="setAdminTab('studio')">İçerik ekle</button>
           <button id="tab-students" onclick="setAdminTab('students')">Öğrencilerim</button>
+          <button id="tab-teachers" class="hidden" onclick="setAdminTab('teachers')">Öğretmenler</button>
           <button id="tab-admins" class="hidden" onclick="setAdminTab('admins')">Yöneticiler</button>
         </div>
       </div>
@@ -1025,7 +1059,13 @@ details p{padding:0 0 1.1rem calc(20px + .8rem);color:var(--mute);max-width:68ch
         </div>
       </div>
 
-      <div id="admin-students" class="admin-grid hidden">
+      <div id="admin-students" class="hidden">
+      <div id="students-lock" class="panel stack hidden">
+        <h3>Yönetici onayı bekleniyor</h3>
+        <p>Öğrenci giriş kodu oluşturmak için hesabını bir yöneticinin onaylaması gerekiyor. Onaylandığında bu sayfa kendiliğinden açılır.</p>
+        <p>Beklerken sınıf açıp sohbet edebilir, içerik yayınlayabilir ve ödev verebilirsin.</p>
+      </div>
+      <div id="students-open" class="admin-grid hidden">
         <div class="panel stack">
           <h3>Yeni öğrenci</h3>
           <p style="color:var(--mute);font-weight:600">Adını yaz, öğrenciye vereceğin 6 haneli giriş kodu oluşsun.</p>
@@ -1035,6 +1075,19 @@ details p{padding:0 0 1.1rem calc(20px + .8rem);color:var(--mute);max-width:68ch
         <div class="panel stack">
           <h3>Kayıtlı öğrencilerim</h3>
           <div class="stack" id="teacher-students-list"></div>
+        </div>
+      </div>
+      </div>
+
+      <div id="admin-teachers" class="admin-grid hidden">
+        <div class="panel stack">
+          <h3>Onay bekleyenler</h3>
+          <p style="color:var(--mute)">Onaysız öğretmen sınıf sohbetini, içerik paylaşımını ve ödevi kullanır. Onaylarsan öğrenci giriş kodu da oluşturabilir. Tanımadığın kişileri onaylama.</p>
+          <div id="teachers-wait"></div>
+        </div>
+        <div class="panel stack">
+          <h3>Onaylı öğretmenler</h3>
+          <div id="teachers-ok"></div>
         </div>
       </div>
 
@@ -1212,7 +1265,7 @@ details p{padding:0 0 1.1rem calc(20px + .8rem);color:var(--mute);max-width:68ch
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import { initializeAppCheck, ReCaptchaV3Provider } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app-check.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, updateProfile as updateFbProfile, GoogleAuthProvider, signInWithPopup, sendPasswordResetEmail, verifyPasswordResetCode, confirmPasswordReset, sendEmailVerification, reload } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc, onSnapshot, serverTimestamp, arrayUnion, arrayRemove, deleteDoc, query, orderBy, limitToLast } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc, onSnapshot, serverTimestamp, arrayUnion, arrayRemove, deleteDoc, query, where, orderBy, limitToLast } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 /* ---------------- ayarlar ---------------- */
 const firebaseConfig = {
@@ -1857,6 +1910,8 @@ const LEGAL = {
 <li>Kullanım verileri: XP, seviye, günlük seri, tamamladığın görevler, favorilerin ve son açtığın içerik.</li>
 <li>Liderlik tablosu (öğrenciysen): adın (soyadının yalnızca baş harfiyle), seviyen ve XP'in tüm üyelere görünür. Profilinden kapatabilirsin; kapattığında kaydın listeden silinir.</li>
 <li>İşlem kayıtları: giriş yapma ve içerik yayınlama gibi işlemlerin zamanı (yöneticiler görebilir).</li>
+<li>Sınıf ödevleri: yaptığını işaretlediğin ödevler, adınla birlikte o sınıfın öğretmenine ve yöneticilere görünür.</li>
+<li>Öğretmen onayı (öğretmensen): adın ve e-postan, hesabını onaylamaları için yöneticilere görünür.</li>
 <li>Genel sohbet: yazdığın mesajlar, adın (soyadının yalnızca baş harfiyle) ve rolün tüm üyelere görünür. Kendi mesajını istediğin an silebilirsin.</li>
 <li>Soru koçuna yazdığın mesajlar.</li>
 </ul>
@@ -2199,6 +2254,8 @@ onAuthStateChanged(auth, async (user) => {
     Object.values(unsubs).forEach((u) => u && u());
     Object.keys(unsubs).forEach((k) => delete unsubs[k]);
     currentUser = null; userData = null; contents = [];
+    activeClass = null; teacherOk = false; hwSeen.clear();
+    [hwRows, hwDone].forEach((o) => Object.keys(o).forEach((k) => delete o[k]));
     $('app').classList.add('hidden');
     if (location.hash === '#giris' || location.hash === '#kayit') showAuth(location.hash === '#kayit' ? 'register' : 'login');
     else showLanding();
@@ -2273,6 +2330,8 @@ function initApp() {
   startLeaderboard();
   startClasses();
   syncLeaderboard();
+  startTeacherApproval();
+  $('tab-teachers').classList.toggle('hidden', userData.role !== 'admin');
   $('tab-admins').classList.toggle('hidden', userData.role !== 'admin');
   if (userData.role === 'admin') { startLogs(); startAdmins(); }
   logActivity('Akademiye Girildi');
@@ -2462,6 +2521,8 @@ function startClasses() {
     classRows = snap.docs.map((d) => ({ code: d.id, ...d.data() })).sort((a, b) => (a.name || '').localeCompare(b.name || '', 'tr'));
     renderClassList();
     if (activeClass) renderClassHeader();
+    if (userData.role === 'student') myClassRows().forEach(watchHomework);
+    renderHomework();
   });
 }
 
@@ -2523,6 +2584,8 @@ window.openClass = (code) => {
   $('cls-chat-empty').classList.add('hidden');
   $('cls-chat').classList.remove('hidden');
   renderClassHeader();
+  watchHomework(classRows.find((x) => x.code === code));
+  setClsTab(clsTab);
   if (unsubs.msgs) unsubs.msgs();
   unsubs.msgs = onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'classes', code, 'messages'), (snap) => {
     const t = (m) => m.timestamp?.seconds || 0;
@@ -2595,7 +2658,7 @@ window.sendChat = async () => {
   chatLast = Date.now(); input.value = '';
   $('chat-list').scrollTop = $('chat-list').scrollHeight;
   try {
-    await addDoc(chatCol(), { uid: currentUser.uid, name: shortName(userData.displayName).slice(0, 40), role: userData.role, text, timestamp: serverTimestamp() });
+    await addDoc(chatCol(), { uid: currentUser.uid, name: shortName(userData.displayName).slice(0, 40), role: userData.role === 'teacher' && !teacherOk ? 'student' : userData.role, text, timestamp: serverTimestamp() });
   } catch (e) { chatLast = before; if (!input.value) input.value = text; toast('Mesaj gönderilemedi'); }
 };
 window.deleteChat = async (id) => {
@@ -2611,6 +2674,185 @@ window.reportChat = async (id) => {
     await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'logs'), { email: currentUser.email || 'kod-girisi', action: `Mesaj bildirdi: ${m.name}: "${m.text}"`, timestamp: serverTimestamp() });
     reported.add(id); renderChat(); toast('Yöneticiye bildirildi');
   } catch (e) { toast('Bildirilemedi, tekrar dene'); }
+};
+
+/* ---------------- ödevler ---------------- */
+/* Sınıfın öğretmeni ödev verir, öğrenci yaptığını işaretler. Öğrenci yalnızca kendi işaretini okuyabilir. */
+const hwRows = {}, hwDone = {}, hwSeen = new Set();
+let clsTab = 'chat';
+const hwCol = (code, name) => collection(db, 'artifacts', appId, 'public', 'data', 'classes', code, name);
+const hwDoc = (code, name, id) => doc(db, 'artifacts', appId, 'public', 'data', 'classes', code, name, id);
+const ownsClass = (c) => !!c && (userData.role === 'admin' || c.teacherUid === currentUser.uid);
+const dayKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const hwMine = (code, id) => (hwDone[code] || []).some((x) => x.hw === id && x.uid === currentUser.uid);
+
+function watchHomework(c) {
+  if (!c || hwSeen.has(c.code)) return;
+  hwSeen.add(c.code);
+  const code = c.code;
+  const fail = () => { hwSeen.delete(code); if (activeClass === code) $('hw-list').innerHTML = '<div class="empty"><div>Ödevler açılamadı</div><small>Sayfayı yenileyip tekrar dene.</small></div>'; };
+  unsubs['hw' + code] = onSnapshot(hwCol(code, 'homework'), (snap) => {
+    hwRows[code] = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (a.due || '').localeCompare(b.due || ''));
+    renderHomework();
+  }, fail);
+  const done = hwCol(code, 'homeworkDone');
+  unsubs['hwd' + code] = onSnapshot(ownsClass(c) ? done : query(done, where('uid', '==', currentUser.uid)), (snap) => {
+    hwDone[code] = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    renderHomework();
+  }, fail);
+}
+
+function dueText(due) {
+  const today = new Date(), tomorrow = new Date();
+  tomorrow.setDate(today.getDate() + 1);
+  if (due === dayKey(today)) return 'Son gün bugün';
+  if (due === dayKey(tomorrow)) return 'Son gün yarın';
+  const text = new Date(due + 'T12:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' });
+  return due < dayKey(today) ? `Süresi ${text} günü doldu` : `Son gün ${text}`;
+}
+
+function hwItem(code, h, owner, className) {
+  const mine = hwMine(code, h.id);
+  const names = (hwDone[code] || []).filter((x) => x.hw === h.id).map((x) => x.name || 'Öğrenci');
+  const item = h.contentId && contents.find((x) => x.id === h.contentId);
+  return `<div class="hw ${mine ? 'done' : ''}">
+    ${owner ? '' : `<button class="hw-tick" onclick="toggleHomework('${esc(code)}','${esc(h.id)}')" aria-pressed="${mine}" aria-label="${mine ? 'Yapmadım olarak işaretle' : 'Yaptım olarak işaretle'}: ${esc(h.title)}"></button>`}
+    <div class="grow"><b>${esc(h.title)}</b>
+      <small>${className ? esc(className) + ', ' + (mine ? 'yaptın' : dueText(h.due).replace(/^S/, 's')) : mine ? 'Yaptın' : dueText(h.due)}</small>
+      ${owner ? (names.length ? `<details><summary>${names.length} öğrenci yaptı</summary><p>${names.map(esc).join(', ')}</p></details>` : '<small>Henüz yapan yok</small>') : ''}</div>
+    ${item ? `<button class="btn btn-w" onclick="openContent('${esc(item.id)}')">Aç</button>` : ''}
+    ${owner ? `<button class="icon-btn" onclick="deleteHomework('${esc(code)}','${esc(h.id)}')" aria-label="Ödevi sil"><span class="ms">delete</span></button>` : ''}
+  </div>`;
+}
+
+function renderHomework() {
+  const c = classRows.find((x) => x.code === activeClass);
+  if (c) {
+    const rows = hwRows[c.code], owner = ownsClass(c);
+    $('hw-form').classList.toggle('hidden', !owner);
+    $('hw-list').innerHTML = !rows ? '<div class="empty"><div>Ödevler yükleniyor...</div></div>'
+      : rows.length ? rows.map((h) => hwItem(c.code, h, owner)).join('')
+      : `<div class="empty"><span class="ms">assignment</span><div>Henüz ödev yok</div>${owner ? '<small>İlk ödevi yukarıdan ver.</small>' : ''}</div>`;
+  }
+  // Ana sayfa: öğrencinin yapmadığı ödevler
+  const today = dayKey(new Date());
+  const open = userData?.role !== 'student' ? [] : myClassRows().flatMap((k) => (hwRows[k.code] || []).filter((h) => h.due >= today && !hwMine(k.code, h.id)).map((h) => ({ k, h }))).sort((a, b) => a.h.due.localeCompare(b.h.due));
+  $('home-hw').innerHTML = open.length ? `<h2 class="sec-title">Ödevlerin</h2><div class="hw-list">${open.map(({ k, h }) => hwItem(k.code, h, false, k.name)).join('')}</div>` : '';
+}
+
+function fillHomeworkForm() {
+  const sel = $('hw-content'), keep = sel.value;
+  sel.innerHTML = '<option value="">İçerik ekleme</option>' + contents.filter((x) => x.type !== 'duyuru').map((x) => `<option value="${esc(x.id)}">${esc(x.title)}</option>`).join('');
+  sel.value = keep; if (sel.selectedIndex < 0) sel.value = '';
+  const due = $('hw-due');
+  due.min = dayKey(new Date());
+  if (!due.value) { const d = new Date(); d.setDate(d.getDate() + 7); due.value = dayKey(d); }
+}
+
+window.setClsTab = (tab) => {
+  clsTab = tab;
+  ['chat', 'hw'].forEach((t) => { $('cls-tab-' + t).classList.toggle('on', t === tab); $('cls-tab-' + t).setAttribute('aria-pressed', t === tab); $('cls-pane-' + t).classList.toggle('hidden', t !== tab); });
+  if (tab === 'hw') { fillHomeworkForm(); renderHomework(); }
+  else $('cls-msgs').scrollTop = $('cls-msgs').scrollHeight;
+};
+
+window.addHomework = async () => {
+  const c = classRows.find((x) => x.code === activeClass);
+  if (!ownsClass(c)) return;
+  const contentId = $('hw-content').value, item = contents.find((x) => x.id === contentId);
+  const title = ($('hw-title').value.trim() || item?.title || '').slice(0, 120), due = $('hw-due').value;
+  if (!title) return showCustomModal('Ödev boş', 'Ne yapılacağını yaz ya da bir içerik seç.', 'error');
+  if (!due || due < dayKey(new Date())) return showCustomModal('Tarih hatalı', 'Son gün bugün ya da daha sonra olmalı.', 'error');
+  try {
+    await addDoc(hwCol(c.code, 'homework'), { title, contentId, due, uid: currentUser.uid, timestamp: serverTimestamp() });
+    $('hw-title').value = ''; $('hw-content').value = '';
+    logActivity(`Ödev verdi: ${title}`);
+    toast('Ödev verildi');
+  } catch (e) { showCustomModal('Ödev verilemedi', 'Ödev kaydedilemedi, tekrar dene.', 'error'); }
+};
+
+window.deleteHomework = async (code, id) => {
+  if (!confirm('Bu ödev silinsin mi? Öğrencilerin işaretleri de silinir.')) return;
+  try {
+    await Promise.all((hwDone[code] || []).filter((x) => x.hw === id).map((x) => deleteDoc(hwDoc(code, 'homeworkDone', x.id))));
+    await deleteDoc(hwDoc(code, 'homework', id));
+    toast('Ödev silindi');
+  } catch (e) { toast('Ödev silinemedi'); }
+};
+
+window.toggleHomework = async (code, id) => {
+  const ref = hwDoc(code, 'homeworkDone', `${id}_${currentUser.uid}`);
+  try {
+    if (hwMine(code, id)) await deleteDoc(ref);
+    else { await setDoc(ref, { hw: id, uid: currentUser.uid, name: String(userData.displayName || 'Öğrenci').slice(0, 60), timestamp: serverTimestamp() }); toast('Ödev yapıldı olarak işaretlendi'); }
+  } catch (e) { toast('İşaretlenemedi, tekrar dene'); }
+};
+
+/* ---------------- öğretmen onayı ---------------- */
+/* Onaysız öğretmen: sınıf sohbeti, içerik paylaşımı ve ödev. Öğrenci kodları ve genel sohbetteki etiket onayla açılır.
+   Asıl denetim Firestore kurallarındadır; buradaki kod yalnızca ekranı ona uydurur. */
+let teacherOk = false, teacherRows = [], codeOwners = {};
+const teacherDoc = (uid) => doc(db, 'artifacts', appId, 'teachers', uid);
+
+function startTeacherApproval() {
+  teacherOk = userData.role === 'admin';
+  renderTeacherLock();
+  if (userData.role === 'admin') return startTeacherList();
+  if (userData.role !== 'teacher') return;
+  let asked = false;
+  unsubs.teacher = onSnapshot(teacherDoc(currentUser.uid), (snap) => {
+    const was = teacherOk;
+    teacherOk = snap.exists() && snap.data().approved === true;
+    if (!snap.exists() && !asked) {
+      asked = true;
+      setDoc(teacherDoc(currentUser.uid), { name: String(userData.displayName || 'Öğretmen').slice(0, 60), email: (currentUser.email || '').slice(0, 120), approved: false, requestedAt: serverTimestamp() }).catch((e) => console.warn('teacher', e.code));
+    }
+    renderTeacherLock();
+    if (teacherOk && !was && $('tab-students').classList.contains('on')) listenToStudents();
+    if (!teacherOk && unsubs.students) { unsubs.students(); delete unsubs.students; }
+  }, (e) => console.warn('teacher', e.code));
+}
+
+function renderTeacherLock() {
+  $('students-lock').classList.toggle('hidden', teacherOk);
+  $('students-open').classList.toggle('hidden', !teacherOk);
+}
+
+function startTeacherList() {
+  unsubs.teachers = onSnapshot(collection(db, 'artifacts', appId, 'teachers'), (snap) => {
+    teacherRows = snap.docs.map((d) => ({ uid: d.id, ...d.data() }));
+    renderTeachers();
+  }, (e) => console.warn('teachers', e.code));
+  // Onay sisteminden önce kod oluşturmuş öğretmenler de listede görünsün
+  unsubs.codeOwners = onSnapshot(collection(db, 'artifacts', appId, 'studentCodes'), (snap) => {
+    codeOwners = {};
+    snap.docs.forEach((d) => { const s = d.data(); if (s.teacherId) { (codeOwners[s.teacherId] ??= { name: s.teacherName, n: 0 }).n++; } });
+    renderTeachers();
+  }, () => {});
+}
+
+function renderTeachers() {
+  const known = new Set(teacherRows.map((t) => t.uid));
+  const old = Object.entries(codeOwners).filter(([uid]) => !known.has(uid) && uid !== currentUser.uid).map(([uid, o]) => ({ uid, name: o.name, approved: false }));
+  const all = teacherRows.concat(old).sort((a, b) => (a.name || '').localeCompare(b.name || '', 'tr'));
+  const row = (t) => `<div class="student"><div class="grow"><b>${esc(t.name || 'Adsız')}</b><small>${esc(t.email || 'E-postası kayıtlı değil')}${codeOwners[t.uid] ? `, ${codeOwners[t.uid].n} öğrenci kodu var` : ''}</small></div>
+    <button class="btn ${t.approved ? 'btn-w' : 'btn-p'}" onclick="setTeacherApproval('${esc(t.uid)}',${!t.approved})">${t.approved ? 'Onayı kaldır' : 'Onayla'}</button></div>`;
+  const wait = all.filter((t) => !t.approved), ok = all.filter((t) => t.approved);
+  $('teachers-wait').innerHTML = wait.map(row).join('') || '<div class="empty"><div>Bekleyen öğretmen yok</div></div>';
+  $('teachers-ok').innerHTML = ok.map(row).join('') || '<div class="empty"><div>Henüz onaylı öğretmen yok</div></div>';
+  $('tab-teachers').textContent = wait.length ? `Öğretmenler (${wait.length})` : 'Öğretmenler';
+}
+
+window.setTeacherApproval = async (uid, approved) => {
+  if (userData.role !== 'admin') return;
+  const t = teacherRows.find((x) => x.uid === uid), name = t?.name || codeOwners[uid]?.name || 'Öğretmen';
+  if (!confirm(approved ? `${name} onaylansın mı? Öğrenci giriş kodu oluşturabilecek.` : `${name} için onay kaldırılsın mı? Öğrenci kodlarını artık göremeyecek.`)) return;
+  try {
+    if (t) await updateDoc(teacherDoc(uid), { approved });
+    else await setDoc(teacherDoc(uid), { name, email: '', approved, requestedAt: serverTimestamp() });
+    logActivity(`${approved ? 'Öğretmeni onayladı' : 'Öğretmen onayını kaldırdı'}: ${name}`);
+    toast(approved ? 'Öğretmen onaylandı' : 'Onay kaldırıldı');
+  } catch (e) { showCustomModal('Kaydedilemedi', 'Onay değiştirilemedi, tekrar dene.', 'error'); }
 };
 
 /* ---------------- liderlik tablosu ---------------- */
@@ -2657,6 +2899,7 @@ function startContents() {
     contents = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => tsOf(b) - tsOf(a));
     $('stat-total').textContent = contents.length;
     renderContents();
+    renderHomework();
   });
 }
 
@@ -2971,9 +3214,11 @@ window.setAdminTab = (tab) => {
   $('tab-students').classList.toggle('on', tab === 'students');
   $('admin-studio').classList.toggle('hidden', tab !== 'studio');
   $('admin-students').classList.toggle('hidden', tab !== 'students');
+  $('tab-teachers').classList.toggle('on', tab === 'teachers');
+  $('admin-teachers').classList.toggle('hidden', tab !== 'teachers');
   $('tab-admins').classList.toggle('on', tab === 'admins');
   $('admin-admins').classList.toggle('hidden', tab !== 'admins');
-  if (tab === 'students') listenToStudents();
+  if (tab === 'students' && teacherOk) listenToStudents();
 };
 
 window.createStudentAccount = async () => {
@@ -3001,8 +3246,9 @@ window.copyCode = (code) => { navigator.clipboard?.writeText(code).then(() => to
 
 function listenToStudents() {
   if (unsubs.students) unsubs.students();
-  unsubs.students = onSnapshot(collection(db, 'artifacts', appId, 'studentCodes'), (snap) => {
-    const mine = snap.docs.filter((d) => userData.role === 'admin' || d.data().teacherId === currentUser.uid);
+  const codes = collection(db, 'artifacts', appId, 'studentCodes');
+  unsubs.students = onSnapshot(userData.role === 'admin' ? codes : query(codes, where('teacherId', '==', currentUser.uid)), (snap) => {
+    const mine = snap.docs;
     $('teacher-students-list').innerHTML = mine.length ? mine.map((d) => {
       const s = d.data();
       return `<div class="student">
