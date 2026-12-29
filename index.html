@@ -1036,6 +1036,102 @@ html:is([data-theme="egitim-mavisi"],[data-theme="yesil-sari-beyaz"]) .tile{colo
 @media (prefers-reduced-transparency:reduce){
 :root,html[data-theme]{--cil:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 45%,rgba(255,255,255,.1)),linear-gradient(color-mix(in srgb,var(--paper) 38%,transparent) 0 0)}
 }
+/*DOCK*/
+:root{--yay:linear(0,0.032,0.113,0.222,0.345,0.47,0.589,0.696,0.788,0.865,0.927,0.974,1.008,1.031,1.045,1.053,1.054,1.052,1.048,1.042,1.035,1.028,1.022,1.016,1.011,1.007,1.004,1.001,0.999,0.998,0.997,0.997,1)}
+/* ================= DOCK ================= */
+.shell-main{padding-left:0!important}
+#app .wrap{padding-top:6.4rem;padding-bottom:3rem}
+.foot{padding-bottom:8.5rem!important}
+.dock{--boy:52px;position:fixed;left:50%;bottom:14px;translate:-50% 0;z-index:60;display:flex;align-items:flex-end;gap:.9rem;height:76px;padding:0 14px 12px;border-radius:28px;background:var(--cil),color-mix(in srgb,var(--paper) 45%,transparent);box-shadow:var(--sh2);-webkit-backdrop-filter:var(--bul);backdrop-filter:var(--bul)}
+.dock .brand{display:none}
+.dock-n,.dock-r{display:flex;align-items:flex-end;gap:10px}
+.dock-r{padding-left:.9rem;border-left:1px solid var(--line)}
+.dk{position:relative;display:block;width:calc(var(--boy)*var(--s,1));height:calc(var(--boy)*var(--s,1));transition:width .16s ease-out,height .16s ease-out;flex-shrink:0;--r1:#7d8aa8;--r2:#4a5676}
+.dk>i{display:grid;place-items:center;width:100%;height:100%;border-radius:27%;overflow:hidden;color:#fff;background:linear-gradient(170deg,var(--r1),var(--r2));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 0 0 1px rgba(255,255,255,.14),0 8px 16px -8px rgba(2,6,22,.7);transition:filter .15s,scale .15s}
+.dk:active>i{filter:brightness(.78);scale:.94}
+.dk .ms{font-size:calc(28px*var(--s,1));font-variation-settings:'FILL' 1,'wght' 500;transition:font-size .16s ease-out}
+.dk img{width:100%;height:100%;object-fit:cover}
+.dk[data-page=home]{--r1:#5cc3ff;--r2:#1668d8}.dk[data-page=pool]{--r1:#ffb24d;--r2:#d9540b}.dk[data-page=games]{--r1:#b98bff;--r2:#6428cf}
+.dk[data-page=kod]{--r1:#4a5270;--r2:#171b2c}.dk[data-page=leaderboard]{--r1:#f7c93c;--r2:#b87500}.dk[data-page=chat]{--r1:#55d681;--r2:#13843f}
+.dk[data-page=classes]{--r1:#ff8aa8;--r2:#cf2458}.dk[data-page=admin]{--r1:#5fd3cb;--r2:#0f7a78}
+.dk-koc{--r1:#ffe58a;--r2:#f5b21c}.dk-koc>i{color:#4a3300}
+.dk-kar{--r1:#b9e6fb;--r2:#4f9fc9}.dk-kar>i{color:#0d3950}.dk-kar[aria-pressed=false]>i{filter:grayscale(1) brightness(.7)}
+.dk-ben{--r1:#e8ecf8;--r2:#a9b3cf}
+/* açık sayfa: altında yanan daire */
+.dk::after{content:"";position:absolute;left:50%;bottom:-9px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--pencil);box-shadow:var(--isik);scale:0;transition:scale .35s var(--yay)}
+.dk.active::after{scale:1}
+.ipucu{position:absolute;left:50%;bottom:calc(100% + 12px);translate:-50% 4px;padding:.35rem .8rem;border-radius:12px;background:#0b0d16;color:#fff;font-weight:500;font-size:.88rem;line-height:1.3;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s,translate .12s}
+.dk:focus-visible .ipucu{opacity:1;translate:-50% 0}
+@media (hover:hover){.dk:hover .ipucu{opacity:1;translate:-50% 0}}
+.dk:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:27%}
+.menu-wrap{margin:0}
+.menu{top:auto;bottom:calc(100% + 24px);left:auto;right:-6px}
+.menu-kar{display:none!important}
+.menu-wrap:has(.menu:not(.hidden)) .ipucu{opacity:0!important}
+.chat-box{height:max(400px,calc(100vh - 380px))}
+.toast{bottom:112px}
+
+/* ================= DİNAMİK ADA ================= */
+.ada{position:fixed;left:50%;top:12px;translate:-50% 0;z-index:70;overflow:hidden;width:320px;height:46px;border-radius:23px;background:#000;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 14px 34px -14px rgba(0,0,0,.75);transition:width .62s var(--yay),height .62s var(--yay),border-radius .4s var(--cik),scale .4s var(--yay);--mute:#a9b0c4;--ink:#fff;color-scheme:dark}
+.ada[data-hal=g]{border-radius:38px;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 40px 80px -24px rgba(0,0,0,.85)}
+@media (hover:hover){.ada[data-hal=k]:hover{scale:1.045}}
+.ada-k,.ada-b,.ada-g{position:absolute;left:50%;top:0;width:max-content;transform:translateX(-50%) scale(.9);opacity:0;filter:blur(8px);visibility:hidden;transition:opacity .16s,filter .2s,transform .3s var(--cik),visibility 0s .2s}
+[data-hal=k]>.ada-k,[data-hal=b]>.ada-b,[data-hal=g]>.ada-g{transform:translateX(-50%);opacity:1;filter:none;visibility:visible;transition:opacity .28s .1s,filter .32s .08s,transform .5s var(--cik) .05s,visibility 0s}
+.ada-k{display:flex;align-items:center;gap:1rem;height:46px;padding:0 .5rem 0 1.2rem;color:#fff;font-size:.95rem;font-weight:500;white-space:nowrap}
+.ada-k:focus-visible{outline:2px solid #fff;outline-offset:-4px;border-radius:23px}
+.ada-saat{font-weight:600;font-variant-numeric:tabular-nums}
+.ada-tarih{color:var(--mute)}
+.ada [hidden]{display:none}
+.ada-hava{display:flex;align-items:center;gap:.35rem}.ada-hava .ms{font-size:21px;color:#ffd36b;font-variation-settings:'FILL' 1}
+.ada-k>:last-child,.ada-k:has(.ada-is[hidden])>.ada-hava{margin-right:.7rem}
+.ada-is{display:flex;align-items:center;gap:.55rem;margin-right:0!important;padding:4px 1rem 4px 4px;border-radius:99px;background:#22252f}
+.ada-is .ad{max-width:190px;overflow:hidden;text-overflow:ellipsis}
+.ada .tile,html .ada .tile{border:0;background:var(--tk);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.ada-is .tile{width:28px;height:28px}.ada-is .tile .ms{font-size:17px}
+.ada-b{padding:.75rem 1.5rem;max-width:min(520px,calc(100vw - 24px));min-height:46px;font-weight:500;font-size:.95rem;line-height:1.45;text-align:center}
+.ada-g{width:min(440px,calc(100vw - 20px));padding:1.4rem;display:grid;gap:1rem}
+.ada-ust{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+.ada-ust .ada-saat{display:block;font-size:3.1rem;line-height:1;letter-spacing:-.04em}
+#ada-gun{display:block;margin-top:.45rem;color:var(--mute)}
+.ada-xp{display:grid;gap:.35rem;font-weight:500;font-size:.92rem;text-align:left}
+.ada-xp>span{display:flex;align-items:center;gap:.35rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ada-xp .ms{font-size:19px;color:#ffd36b;font-variation-settings:'FILL' 1}
+.ada-hv{padding:1rem 1.1rem .8rem;border-radius:24px;background:linear-gradient(160deg,#244a7c,#3a3266)}
+.ada-simdi{display:flex;align-items:center;gap:.7rem;font-size:.9rem;line-height:1.35}
+.ada-simdi .ms{font-size:34px;color:#ffd36b;font-variation-settings:'FILL' 1}.ada-simdi b{font-size:1.9rem;font-weight:600;letter-spacing:-.03em}
+.ada-saatler{display:flex;justify-content:space-between;margin-top:.8rem;min-height:74px}
+.ada-saatler>span{display:grid;justify-items:center;gap:.2rem;font-size:.82rem;color:#d5dcf2;font-variant-numeric:tabular-nums}
+.ada-saatler .ms{font-size:22px;color:#fff;font-variation-settings:'FILL' 1}.ada-saatler b{color:#fff;font-weight:600;font-size:.92rem}
+.ada-il{display:flex;align-items:center;gap:.5rem;margin-top:.7rem;padding-top:.6rem;border-top:1px solid rgba(255,255,255,.18);font-size:.88rem}
+.ada-il select{min-height:36px;padding:.2rem .5rem;border-radius:12px;border:0;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-weight:500}
+.ada-il option{background:#1b2036;color:#fff}
+.ada-il a{white-space:nowrap;margin-left:auto;font-size:.78rem;color:#d5dcf2}
+#ada-kart{display:flex;align-items:center;gap:.8rem;padding:.8rem;border-radius:24px;background:#1b1e29}
+#ada-kart .grow{min-width:0}#ada-kart small{display:block;color:var(--mute);font-size:.84rem}
+#ada-kart b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:500;line-height:1.35}
+#ada-kart .btn{min-height:44px;padding:.4rem 1.1rem;flex-shrink:0;background:#fff;color:#14182a}
+
+@media (min-width:961px){.dock .brand{display:none}}
+@media (max-width:960px){
+  /* telefon: altta sayfalar, üstte hesap, ada ve koç */
+  .dock{--boy:min(46px,calc((100vw - 64px)/8));position:static;translate:none;height:0;padding:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .dock-n{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));translate:-50% 0;z-index:60;gap:clamp(3px,1.2vw,12px);padding:9px 10px 13px;border-radius:26px;background:color-mix(in srgb,var(--paper) 72%,transparent);box-shadow:var(--sh2);-webkit-backdrop-filter:var(--bul);backdrop-filter:var(--bul)}
+  .dk::after{bottom:-8px;width:5px;height:5px}
+  .dock-n .ms{font-size:25px}
+  .dock-r{padding:0;border:0}
+  .dk-kar{display:none}.menu-kar{display:flex!important}
+  .dk-koc,.menu-wrap{position:fixed;top:12px;z-index:65}
+  .dk-koc,.dk-ben{width:46px;height:46px}.dk-koc>i,.dk-ben>i{border-radius:50%}
+  .dk-koc{right:10px}.menu-wrap{left:10px}
+  .menu{bottom:auto;top:calc(100% + 10px);left:0;right:auto}
+  .ipucu{display:none}
+  .ada-k{gap:.7rem;padding:0 .5rem 0 1rem;font-size:.9rem}.ada-is{padding:0;background:none}.ada-is .ad{display:none}
+  .ada[data-hal=g]{z-index:80}
+  #app .wrap{padding-top:5.6rem}
+  .toast{bottom:104px}.chat-box{height:max(340px,calc(100dvh - 340px))}
+}
+@media (max-width:374px){.ada-tarih{display:none}}
+@media (max-width:480px){#ada-kart{gap:.6rem;padding:.7rem}#ada-kart b{font-size:.92rem;-webkit-line-clamp:3}#ada-kart .btn{padding:.4rem .9rem;font-size:.92rem}.ada-g{padding:1.2rem}}
 </style>
 </head>
 <body>
@@ -1273,28 +1369,45 @@ Merhaba</pre></div></div>
 <!-- ================= UYGULAMA ================= -->
 <div id="app" class="hidden">
   <div class="shell-main">
-  <header class="topbar">
-    <div class="topbar-in">
-      <button class="brand" onclick="showPage('home')" aria-label="Sınavım ana sayfa"><img src="/icon.png" alt="" onerror="this.remove()"><span>Sınavım</span></button>
-      <nav class="nav" id="nav-top" aria-label="Ana menü"></nav>
-      <div class="top-right">
-        <div class="stat-pill" title="Toplam XP"><span class="ms">bolt</span><span id="top-xp">0</span></div>
-        <div class="stat-pill" title="Günlük seri"><span class="ms">local_fire_department</span><span id="top-streak">1</span></div>
-        <button class="icon-btn snow-btn" onclick="toggleSnow()"><span class="ms">ac_unit</span></button>
-        <button class="coach-btn" onclick="toggleCoach()" aria-label="Soru koçu"><span class="ms">lightbulb</span><span>Soru koçu</span></button>
+  <header class="dock" id="dock">
+      <button class="brand" onclick="showPage('home')" aria-label="Sınavım ana sayfa"><img src="/icon.png" alt="" onerror="this.remove()"></button>
+      <nav class="dock-n" id="nav-top" aria-label="Ana menü"></nav>
+      <div class="dock-r">
+        <button class="dk dk-koc" onclick="toggleCoach()" aria-label="Soru koçu"><i><span class="ms">lightbulb</span></i><b class="ipucu">Soru koçu</b></button>
+        <button class="dk dk-kar snow-btn" onclick="toggleSnow()"><i><span class="ms">ac_unit</span></i><b class="ipucu">Kar yağışı</b></button>
         <div class="menu-wrap">
-          <button class="avatar-btn" id="avatar-btn" onclick="toggleMenu(event)" aria-label="Hesap menüsü"><img id="top-avatar" alt=""></button>
+          <button class="dk dk-ben" id="avatar-btn" onclick="toggleMenu(event)" aria-label="Hesap menüsü"><i><img id="top-avatar" alt=""></i><b class="ipucu">Hesabım</b></button>
           <div class="menu hidden" id="user-menu">
             <div class="menu-name"><span id="menu-name">...</span><small id="menu-role"></small></div>
             <button onclick="showPage('settings')"><span class="ms">person</span>Profilim</button>
             <button id="menu-logs" class="hidden" onclick="showPage('logs')"><span class="ms">history</span>Kayıtlar</button>
+            <button class="menu-kar" onclick="toggleSnow()"><span class="ms">ac_unit</span>Kar yağışı</button>
             <button onclick="showPage('help')"><span class="ms">help</span>Yardım</button>
             <button class="out" onclick="handleLogout()"><span class="ms">logout</span>Çıkış yap</button>
           </div>
         </div>
       </div>
-    </div>
   </header>
+
+  <!-- DİNAMİK ADA -->
+  <div class="ada" id="ada" data-hal="k">
+    <button class="ada-k" id="ada-k" onclick="adaAc(true)" aria-expanded="false" aria-controls="ada-g">
+      <b class="ada-saat"></b><span class="ada-tarih"></span>
+      <span class="ada-hava" hidden><span class="ms"></span><span class="der"></span></span>
+      <span class="ada-is" hidden><span class="tile"><span class="ms"></span></span><span class="ad"></span></span>
+    </button>
+    <div class="ada-b" id="ada-b" role="status"></div>
+    <div class="ada-g" id="ada-g" role="region" aria-label="Bugün" inert>
+      <div class="ada-ust"><div><b class="ada-saat"></b><span id="ada-gun"></span></div>
+        <div class="ada-xp"><span title="Toplam XP"><span class="ms">bolt</span><span id="top-xp">0</span> XP</span><span title="Günlük seri"><span class="ms">local_fire_department</span><span id="top-streak">1</span> gün</span></div></div>
+      <div class="ada-hv">
+        <div class="ada-simdi"><span class="ms" id="ada-hs">cloud</span><b id="ada-hd">--°</b><span id="ada-ha">Hava durumu yükleniyor</span></div>
+        <div class="ada-saatler" id="ada-hh"></div>
+        <div class="ada-il"><label for="ada-il">İl</label><select id="ada-il"></select><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></div>
+      </div>
+      <div id="ada-kart"></div>
+    </div>
+  </div>
 
   <main class="wrap">
 
@@ -1634,7 +1747,6 @@ Merhaba</pre></div></div>
     &copy; 2026 Nokta Giyim INC - Bütün hakları Ayberk ARICI'ya aittir.
   </footer>
   </div>
-  <nav class="tabbar" id="nav-tab" aria-label="Alt menü"></nav>
 </div>
 
 <!-- ================= KATMANLAR ================= -->
@@ -2315,6 +2427,7 @@ const avatarFor = (uid) => `https://api.dicebear.com/7.x/avataaars/svg?seed=${ui
 
 let toastTimer;
 function toast(msg) {
+  if (adaBildir(msg)) return;
   const t = $('toast');
   t.textContent = msg;
   t.classList.add('show');
@@ -2415,6 +2528,7 @@ const LEGAL = {
 </ul>
 <h4>Verilerini kimlerle paylaşıyoruz?</h4>
 <ul>
+<li>Open-Meteo (open-meteo.com): Üstteki hava durumu için seçtiğin ilin merkez koordinatı ve bağlantının IP adresi bu servise gider. Konumun istenmez, adın gönderilmez.</li>
 <li>Wandbox (wandbox.org): Yalnızca C++ ve C# kodların, derlenip çalıştırılması için bu servise gönderilir. Koda kişisel bilgini yazma.</li>
 <li>jsDelivr: Python ve blok kodlama araçları bu adresten indirilir.</li>
 <li>Google Firebase (kimlik doğrulama ve veri tabanı) ve Google Gemini (soru koçu): Sorduğun sorular, eklediğin fotoğraflar, son açtığın içeriğin ve ödevlerinin başlıkları yanıt hazırlanması için Google'a iletilir. Adın ve e-postan iletilmez. Bu nedenle soru koçuna kişisel bilgilerini, şifreni veya telefon numaranı yazma.</li>
@@ -2830,13 +2944,99 @@ function initApp() {
   showPage('home');
 }
 
+/* ================= DİNAMİK ADA =================
+   Üç hâli var: k (kapalı), b (bildirim), g (açık). Kutu, görünen hâlin ölçüsüne yaylanarak uyar. */
+var adaHal = 'k', adaZaman = 0;
+const adaEl = $('ada');
+const adaOlc = () => { const v = $('ada-' + adaHal); adaEl.style.width = v.offsetWidth + 'px'; adaEl.style.height = v.offsetHeight + 'px'; };
+function adaGec(hal) {
+  adaHal = hal; adaEl.dataset.hal = hal;
+  $('ada-g').inert = hal !== 'g'; $('ada-k').inert = hal !== 'k';
+  $('ada-k').setAttribute('aria-expanded', hal === 'g'); adaOlc();
+}
+window.adaAc = (ac) => {
+  clearTimeout(adaZaman);
+  const icerde = adaEl.contains(document.activeElement);
+  adaGec(ac ? 'g' : 'k'); if (ac) havaAl();
+  if (ac) $('ada-g').querySelector('.btn,select')?.focus({ preventScroll: true, focusVisible: false }); else if (icerde) $('ada-k').focus({ preventScroll: true, focusVisible: false });
+};
+/* Bildirimler adadan çıkar. Adanın üstü kapalıysa (içerik, pencere, koç) eski bildirim kullanılır. */
+function adaBildir(msg) {
+  if ($('app').classList.contains('hidden') || $('coach').classList.contains('open') || document.querySelector('.modal:not(.hidden),.viewer:not(.hidden)')) return false;
+  if (adaHal === 'g') return false;
+  clearTimeout(adaZaman); $('ada-b').textContent = msg; adaGec('b');
+  adaZaman = setTimeout(() => adaGec('k'), 2800);
+  return true;
+}
+new ResizeObserver(adaOlc).observe($('ada-k')); new ResizeObserver(adaOlc).observe($('ada-g'));
+document.addEventListener('pointerdown', (e) => { if (adaHal === 'g' && !e.target.closest('#ada')) adaAc(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && adaHal === 'g') adaAc(false); });
+
+/* saat ve tarih */
+function adaSaat() {
+  const d = new Date(), f = (o) => d.toLocaleDateString('tr-TR', o);
+  document.querySelectorAll('.ada-saat').forEach((x) => { x.textContent = d.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }); });
+  document.querySelector('.ada-tarih').textContent = f({ day: 'numeric', month: 'short' });
+  $('ada-gun').textContent = f({ weekday: 'long', day: 'numeric', month: 'long' });
+  setTimeout(adaSaat, 60050 - (Date.now() % 60000));
+}
+adaSaat();
+
+/* hava: konum izni istenmez, seçilen ilin merkezi sorulur */
+const ILLER = 'Adana 37 35.32|Adıyaman 37.76 38.28|Afyonkarahisar 38.76 30.54|Ağrı 39.72 43.05|Aksaray 38.37 34.03|Amasya 40.65 35.83|Ankara 39.93 32.86|Antalya 36.89 30.71|Ardahan 41.11 42.7|Artvin 41.18 41.82|Aydın 37.85 27.84|Balıkesir 39.65 27.88|Bartın 41.64 32.34|Batman 37.89 41.13|Bayburt 40.26 40.22|Bilecik 40.14 29.98|Bingöl 38.88 40.5|Bitlis 38.4 42.11|Bolu 40.74 31.61|Burdur 37.72 30.29|Bursa 40.19 29.06|Çanakkale 40.15 26.41|Çankırı 40.6 33.62|Çorum 40.55 34.95|Denizli 37.78 29.09|Diyarbakır 37.91 40.24|Düzce 40.84 31.16|Edirne 41.68 26.56|Elazığ 38.68 39.22|Erzincan 39.75 39.49|Erzurum 39.9 41.27|Eskişehir 39.78 30.52|Gaziantep 37.07 37.38|Giresun 40.91 38.39|Gümüşhane 40.46 39.48|Hakkari 37.57 43.74|Hatay 36.2 36.16|Iğdır 39.92 44.05|Isparta 37.76 30.55|İstanbul 41.01 28.98|İzmir 38.42 27.14|Kahramanmaraş 37.58 36.93|Karabük 41.2 32.63|Karaman 37.18 33.22|Kars 40.6 43.1|Kastamonu 41.39 33.78|Kayseri 38.73 35.49|Kırıkkale 39.85 33.51|Kırklareli 41.74 27.22|Kırşehir 39.15 34.16|Kilis 36.72 37.12|Kocaeli 40.77 29.94|Konya 37.87 32.48|Kütahya 39.42 29.98|Malatya 38.35 38.31|Manisa 38.61 27.43|Mardin 37.31 40.74|Mersin 36.81 34.64|Muğla 37.22 28.36|Muş 38.73 41.49|Nevşehir 38.62 34.71|Niğde 37.97 34.68|Ordu 40.98 37.88|Osmaniye 37.07 36.25|Rize 41.02 40.52|Sakarya 40.77 30.4|Samsun 41.29 36.33|Siirt 37.93 41.94|Sinop 42.03 35.15|Sivas 39.75 37.02|Şanlıurfa 37.16 38.8|Şırnak 37.52 42.46|Tekirdağ 40.98 27.51|Tokat 40.31 36.55|Trabzon 41 39.72|Tunceli 39.11 39.55|Uşak 38.68 29.41|Van 38.49 43.38|Yalova 40.65 29.27|Yozgat 39.82 34.81|Zonguldak 41.45 31.79'.split('|').map((x) => x.split(' '));
+const havaTur = (k, gunduz) => k < 1 ? [gunduz ? 'sunny' : 'bedtime', 'Açık'] : k < 3 ? [gunduz ? 'partly_cloudy_day' : 'partly_cloudy_night', 'Parçalı bulutlu'] : k < 4 ? ['cloud', 'Bulutlu'] : k < 50 ? ['foggy', 'Sisli'] : k < 58 ? ['rainy', 'Çiseliyor'] : k < 70 ? ['rainy', 'Yağmurlu'] : k < 80 ? ['weather_snowy', 'Karlı'] : k < 83 ? ['rainy', 'Sağanak yağışlı'] : k < 90 ? ['weather_snowy', 'Kar sağanağı'] : ['thunderstorm', 'Fırtınalı'];
+let havaIl = ILLER.find((x) => x[0] === store.get('sv-il')) || ILLER.find((x) => x[0] === 'İstanbul'), havaSon = 0, havaVar = false;
+$('ada-il').innerHTML = ILLER.map((x) => `<option${x === havaIl ? ' selected' : ''}>${x[0]}</option>`).join('');
+$('ada-il').addEventListener('change', (e) => { havaIl = ILLER.find((x) => x[0] === e.target.value); store.set('sv-il', havaIl[0]); havaSon = 0; havaVar = false; $('ada-ha').textContent = 'Hava durumu yükleniyor'; $('ada-hd').textContent = '--°'; $('ada-hh').innerHTML = ''; document.querySelector('.ada-hava').hidden = true; havaAl(); });
+async function havaAl() {
+  if (Date.now() - havaSon < 18e5) return;
+  havaSon = Date.now(); const il = havaIl;
+  try {
+    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${il[1]}&longitude=${il[2]}&current=temperature_2m,weather_code,is_day&hourly=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&forecast_hours=6&timezone=auto`, { signal: AbortSignal.timeout(12000), referrerPolicy: 'no-referrer' });
+    if (!r.ok) throw 0;
+    const h = await r.json(); if (il !== havaIl) return;
+    const c = h.current, der = (n) => Math.round(n) + '°', [s, ad] = havaTur(c.weather_code, c.is_day), k = document.querySelector('.ada-hava');
+    k.hidden = false; k.children[0].textContent = s; k.children[1].textContent = der(c.temperature_2m); k.title = `${il[0]}: ${ad}`;
+    $('ada-hs').textContent = s; $('ada-hd').textContent = der(c.temperature_2m);
+    $('ada-ha').textContent = `${ad}, en yüksek ${der(h.daily.temperature_2m_max[0])}, en düşük ${der(h.daily.temperature_2m_min[0])}`;
+    $('ada-hh').innerHTML = h.hourly.time.slice(1, 6).map((t, i) => `<span>${t.slice(11, 16)}<span class="ms">${havaTur(h.hourly.weather_code[i + 1], h.hourly.is_day[i + 1])[0]}</span><b>${der(h.hourly.temperature_2m[i + 1])}</b></span>`).join('');
+    havaVar = true;
+  } catch (e) { if (il !== havaIl) return; havaSon = Date.now() - 17e5; if (!havaVar) $('ada-ha').textContent = 'Hava durumu şu an alınamıyor'; }
+}
+const adaHavaBak = () => { if (!document.hidden && userData) havaAl(); };
+setInterval(adaHavaBak, 6e5); document.addEventListener('visibilitychange', adaHavaBak);
+
+/* yarım kalan iş: önce son açılıp bitirilmeyen içerik, yoksa en yakın ödev */
+function adaIs() {
+  if (!userData) return;
+  adaHavaBak();
+  const bitti = userData.done || [], son = contents.find((c) => c.id === userData.last && c.type !== 'duyuru' && !bitti.includes(c.id));
+  const bugun = dayKey(new Date());
+  const od = son || userData.role !== 'student' ? null : myClassRows().flatMap((k) => (hwRows[k.code] || []).filter((h) => h.due >= bugun && !hwMine(k.code, h.id))).sort((a, b) => a.due.localeCompare(b.due))[0];
+  const ic = son || (od && contents.find((c) => c.id === od.contentId)), t = ic ? TYPES[ic.type] || TYPES.doc : { icon: 'assignment', c: '#22603f' };
+  const k = document.querySelector('.ada-is'), ad = son ? son.title : od?.title;
+  k.hidden = !ad;
+  if (ad) { k.title = (son ? 'Yarım kaldı: ' : 'Ödev: ') + ad; k.children[0].style.setProperty('--tk', t.c); k.children[0].firstElementChild.textContent = t.icon; k.children[1].textContent = ad; }
+  $('ada-kart').innerHTML = ad ? `<div class="tile" style="--tk:${t.c}"><span class="ms">${t.icon}</span></div><div class="grow"><small>${son ? 'Yarım kalan çalışman' : dueText(od.due)}</small><b>${esc(ad)}</b></div><button class="btn btn-p" onclick="adaAc(false);${ic ? `openContent('${esc(ic.id)}')` : "showPage('home');document.getElementById('home-hw').scrollIntoView({block:'center'})"}">${son ? 'Devam et' : 'Aç'}</button>`
+    : `<div class="grow"><b>Yarım kalan çalışman yok</b></div><button class="btn btn-p" onclick="adaAc(false);showPage('pool')">İçerik seç</button>`;
+}
+
+/* dock: imlece yakın simgeler büyür */
+if (!calm && matchMedia('(hover:hover) and (min-width:961px)').matches) {
+  const d = $('dock'); let yer = null;
+  d.addEventListener('pointermove', (e) => {
+    const b = [...d.querySelectorAll('.dk')];
+    if (!yer || yer.length !== b.length) yer = b.map((x) => { const r = x.getBoundingClientRect(); return r.x + r.width / 2; });
+    b.forEach((x, i) => { const u = Math.min(1, Math.abs(e.clientX - yer[i]) / 130); x.style.setProperty('--s', (1 + 0.42 * (1 + Math.cos(Math.PI * u)) / 2).toFixed(3)); });
+  });
+  d.addEventListener('pointerleave', () => { d.querySelectorAll('.dk').forEach((x) => x.style.removeProperty('--s')); setTimeout(() => { yer = null; }, 300); });
+  addEventListener('resize', () => { yer = null; });
+}
+
 /* ---------------- gezinme ---------------- */
 function renderNav() {
   const items = NAV.filter((n) => n.roles.includes(userData.role));
-  const iconBtn = (n) => `<button data-page="${n.id}" onclick="showPage('${n.id}')"><span class="bb"><span class="ms">${n.icon}</span></span>${n.label}</button>`;
-  const tabBtn = (n) => `<button data-page="${n.id}" onclick="showPage('${n.id}')" ><span class="bb"><span class="ms">${n.icon}</span></span>${n.label}</button>`;
-  $('nav-top').innerHTML = items.filter((n) => n.top).map(iconBtn).join('');
-  $('nav-tab').innerHTML = items.filter((n) => n.top).map(tabBtn).join('');
+  $('nav-top').innerHTML = items.filter((n) => n.top).map((n) => `<button class="dk" data-page="${n.id}" onclick="showPage('${n.id}')" aria-label="${n.label}"><i><span class="ms">${n.icon}</span></i><b class="ipucu">${n.label}</b></button>`).join('');
   $('menu-logs').classList.toggle('hidden', userData.role !== 'admin');
 }
 
@@ -2858,7 +3058,7 @@ window.showPage = (page) => {
   if (page === 'admin' && !isStaff()) page = 'home';
   if (page === 'logs' && userData?.role !== 'admin') page = 'home';
   document.querySelectorAll('.page').forEach((s) => s.classList.toggle('active', s.id === 'page-' + page));
-  document.querySelectorAll('[data-page]').forEach((b) => b.classList.toggle('active', b.dataset.page === page));
+  document.querySelectorAll('[data-page]').forEach((b) => { b.classList.toggle('active', b.dataset.page === page); if (b.dataset.page === page) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   if (page === 'chat') startChat(); else stopChat();
   if (page === 'kod') openKod(); else if (kodDil) kodDur();
   closeMenu();
@@ -3228,6 +3428,7 @@ function renderHomework() {
       : `<div class="empty"><span class="ms">assignment</span><div>Henüz ödev yok</div>${owner ? '<small>İlk ödevi yukarıdan ver.</small>' : ''}</div>`;
   }
   // Ana sayfa: öğrencinin yapmadığı ödevler
+  adaIs();
   const today = dayKey(new Date());
   const open = userData?.role !== 'student' ? [] : myClassRows().flatMap((k) => (hwRows[k.code] || []).filter((h) => h.due >= today && !hwMine(k.code, h.id)).map((h) => ({ k, h }))).sort((a, b) => a.h.due.localeCompare(b.h.due));
   $('home-hw').innerHTML = open.length ? `<h2 class="sec-title">Ödevlerin</h2><div class="hw-list">${open.map(({ k, h }) => hwItem(k.code, h, false, k.name)).join('')}</div>` : '';
@@ -3453,6 +3654,7 @@ function renderContents() {
         <div class="grow"><h4>${esc(lastItem.title)}</h4><p>${lt.label}${lastItem.author ? ', ' + esc(lastItem.author) : ''}</p></div>
         <span class="ms go">chevron_right</span></button>`;
   } else $('home-continue').innerHTML = '';
+  adaIs();
 
   const notices = contents.filter((c) => c.type === 'duyuru').slice(0, 2);
   $('home-notices').innerHTML = notices.map((c) => `<button class="notice" onclick="openContent('${c.id}')">
